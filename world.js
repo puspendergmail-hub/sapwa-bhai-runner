@@ -117,8 +117,8 @@ function genLevel(l){const I=levelInfo(l),r=rng(l*7919+13),D=Math.min(1,l/140),s
    else{obs.push({k:pick(TALL),x:LANE[ln],ln,z},{k:l>12?pick(LOW):'puddle',x:LANE[1-ln],ln:1-ln,z});line(1-ln,z-3,5,1)}
    if(l>45&&D>.3&&r()<.22&&k===0){const q=obs[obs.length-1];if(OB[q.k].h<1&&obs[obs.length-2]?.z!==z){q.mv=1}}
    z+=gap*(1.12-D*.2)+(k<rows-1?0:0)}
-  const s=order[i],gt=I.bonus||I.vs?Math.max(4,tierFor(l,i/n,r)):tierFor(l,i/n,r),good=r()*2|0,cmp=l>28&&!I.bonus&&r()<.2+D*.25,bt=I.bonus?(r()<.5?4:3):cmp?Math.max(1,gt-1-(r()*2|0)):1;
-  z+=I.bonus?0:gap*.12;gates.push({s,z,good,t:[good?bt:gt,good?gt:bt],cmp:cmp||I.bonus,sw:l>50&&r()<D*.6?1:0,gold:I.bonus||gt===5});z+=gap*.92}
+  const s=order[i],gb=I.bonus||I.vs?Math.max(4,tierFor(l,i/n,r)):tierFor(l,i/n,r),gt=(I.bonus?i%2===0:I.vs?i%3===0:l>40&&gb===5&&(l*7+i*3)%4===0)?6:gb,good=r()*2|0,cmp=l>28&&!I.bonus&&r()<.2+D*.25,bt=I.bonus?(r()<.5?4:3):cmp?Math.max(1,gt-1-(r()*2|0)):1;
+  z+=I.bonus?0:gap*.12;gates.push({s,z,good,t:[good?bt:gt,good?gt:bt],cmp:cmp||I.bonus,sw:l>50&&r()<D*.6?1:0,gold:I.bonus||gt>=5});z+=gap*.92}
  if(I.lastRush||l%5===0&&!I.bonus){for(let k=0;k<3;k++){line(k%2,z,6,k===1);line(1-k%2,z,6);z+=9}}
  const R2=I.vs?clamp(Math.round(n*(.42+.028*(l/20)+r()*.12)),3,7):0;
  const wins=[];if(I.vs){for(let i=0;i<n;i++)wins.push(i<R2);for(let i=n-1;i>0;i--){const j=r()*(i+1)|0;[wins[i],wins[j]]=[wins[j],wins[i]]}}

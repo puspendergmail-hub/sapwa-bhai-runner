@@ -1,6 +1,6 @@
 // Chhota WebGL2 engine: geometry builder, skinning, shadow map, materials, particles
 'use strict';
-const MT={matte:0,cloth:1,scale:2,metal:3,gloss:4,glow:5,fur:6,road:7,win:8,denim:9,water:10,sign:11,torn:12,tornd:13,glit:14,strip:15,flor:16,leath:17,pave:18,grass:19,sand:20};
+const MT={matte:0,cloth:1,scale:2,metal:3,gloss:4,glow:5,fur:6,road:7,win:8,denim:9,water:10,sign:11,torn:12,tornd:13,glit:14,strip:15,flor:16,leath:17,pave:18,grass:19,sand:20,broc:21,velv:22};
 const TAU=Math.PI*2, clamp=(x,a,b)=>x<a?a:x>b?b:x, mix=(a,b,t)=>a+(b-a)*t, sstep=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const lin=(()=>{const m=new Map();return h=>{let c=m.get(h);if(!c){c=[(h>>16)&255,(h>>8)&255,h&255].map(v=>Math.pow(v/255,2.2));m.set(h,c)}return c}})();
 const hexMix=(a,b,t)=>{const f=s=>Math.round(mix((a>>s)&255,(b>>s)&255,t))<<s;return f(16)|f(8)|f(0)};
@@ -93,6 +93,7 @@ void main(){int m=int(vM+.5);vec3 N=normalize(vN),V=normalize(uCam-vW),gn=normal
  else if(m==6){float s=ns(vec2(vU.x*70.,vU.y*7.));a*=.68+.55*s;H0=.006*s;sp=.16;rim=.5;}
  else if(m==5){em=a*(1.+uNight*1.1);a*=.3;}
  else if(m==11){vec4 t=texture(uTex,vU);if(t.a<.4)discard;a=pow(t.rgb,vec3(2.2));em=a*(.45+uNight*.5);rim=0.;}
+ else if(m==21||m==22){float fz=ns(vP.xy*70.+vP.z*40.);H0=.012*ns(vec2(vP.x*8.,vP.y*7.)+vP.z*4.);a*=.8+.2*fz+6.*H0;rim=.9;sp=.12;gl=9.;if(m==21){vec2 q=vU;float s=sin(q.y*6.283),v=abs(fract(q.x+.24*s)-.5);float g=smoothstep(.07,.045,v);vec2 c=vec2(fract(q.x+.24*s)-.5,fract(q.y*2.)-.5);float sd=c.x>0.?1.:-1.;vec2 l=vec2(abs(c.x)-.2,c.y*.55+sd*.05);float lf=length(l*vec2(1.,1.+2.*abs(l.x)));g=max(g,smoothstep(.115,.085,lf)*(1.-smoothstep(.045,.06,lf)*0.)-smoothstep(.05,.03,lf)*.75);vec2 d=vec2(fract(q.x+.24*s+.5)-.5,fract(q.y*2.+.5)-.5);g=max(g,smoothstep(.075,.05,length(d*vec2(1.,.6))));g=clamp(g,0.,1.);a=mix(a,vec3(.92,.58,.14),g*.94);me=g*.85;sp=mix(.12,1.,g);gl=mix(9.,36.,g);H0+=.004*g;rim=mix(.9,.3,g);}}
  else if(m==18){vec2 g=vW.xz/vec2(.62,.62);float n=ns(vW.xz*7.);vec2 f=fract(g);float ed=min(min(f.x,1.-f.x),min(f.y,1.-f.y));a*=.8+.22*h1(floor(g))+.12*(n-.5);a*=mix(.62,1.,smoothstep(.0,.06,ed));H0=.012*smoothstep(0.,.06,ed)+.004*n;sp=.12;rim=0.;}
  else if(m==19){float n=ns(vW.xz*3.),b=ns(vW.xz*vec2(38.,26.));a*=.62+.5*b+.25*n;a=mix(a,vec3(.45,.55,.12),.25*smoothstep(.55,.8,ns(vW.xz*.6)));H0=.02*b;rim=0.;}
  else if(m==20){float n=ns(vW.xz*vec2(2.,9.)+ns(vW.xz)*3.),b=ns(vW.xz*60.);a*=.86+.14*n+.1*b;H0=.02*n+.004*b;rim=0.;}
