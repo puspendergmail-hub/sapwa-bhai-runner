@@ -20,3 +20,5 @@ Dialogue badalne ke liye `audio.js` mein `LINES` dekho. Awaaz browser ki Hindi v
 `record.html` kholo, lines record karo aur zip download karo. Uski files `voice/` folder mein daalo. `voice/list.json` mein sabhi file ke naam hone chahiye.
 
 File ka naam `kirdaar-mauka-number` hota hai, jaise `sapwa-shirt-1.wav` ya `sheru-vs-2.mp3`. Number `audio.js` ke `LINES` mein us line ki ginti hai. Jis line ki file nahi hai, wahan phone ki Hindi voice bolti hai.
+
+`voice/auto/` mein har line ki bani-banayi Hindi awaaz hai, jo [eSpeak NG](https://github.com/espeak-ng/espeak-ng) se bani hai. `voice/` mein apni recording daalo toh game usi ko chalata hai.
